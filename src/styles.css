@@ -320,3 +320,73 @@
     animation: none !important;
   }
 }
+
+/* Match the embedded RD Station form to the Imobitech demo card. */
+#website-padrao-14d5a7fea4fc6167bb4d .rd-section,
+#website-padrao-14d5a7fea4fc6167bb4d .rd-column > div {
+  background: transparent;
+  padding: 0;
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .rd-form {
+  max-width: none;
+  margin: 0;
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .bricks-form__field {
+  margin-bottom: 0.875rem;
+  min-width: 0;
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .bricks-form__label:not(.error) {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--color-foreground);
+  font: 500 0.8125rem/1.4 var(--font-sans);
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .bricks-form__input,
+#website-padrao-14d5a7fea4fc6167bb4d .select2-container .select2-choice {
+  min-height: 2.75rem;
+  border: 1px solid var(--color-input);
+  border-radius: 0.75rem;
+  background: var(--color-background);
+  color: var(--color-foreground) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .bricks-form__input:focus-visible,
+#website-padrao-14d5a7fea4fc6167bb4d .rd-button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .rd-button {
+  width: 100%;
+  min-height: 3rem;
+  height: auto;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  color: var(--color-primary-foreground);
+  font: 600 1rem/1.4 var(--font-sans);
+  white-space: normal;
+}
+
+@media (min-width: 640px) {
+  #website-padrao-14d5a7fea4fc6167bb4d .bricks-form__fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.875rem;
+  }
+
+  #website-padrao-14d5a7fea4fc6167bb4d .bricks-form__field {
+    grid-column: 1 / -1;
+  }
+
+  #website-padrao-14d5a7fea4fc6167bb4d .bricks-form__field:has(input[type="email"], input[type="tel"], select[name="cf_segmento"], select[name="cf_cargos"]) {
+    grid-column: auto;
+  }
+}
