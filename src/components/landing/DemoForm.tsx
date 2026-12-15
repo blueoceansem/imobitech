@@ -72,7 +72,6 @@ export function DemoForm() {
       const value = form.get(name);
       return typeof value === "string" ? value : "";
     };
-    const currentProcess = text("currentProcess").trim();
     const trap = text("website");
     const parsed = demoRequestSchema.safeParse({
       fullName: text("fullName"),
@@ -81,7 +80,6 @@ export function DemoForm() {
       agencyName: text("agencyName"),
       role: text("role"),
       brokerCount: text("brokerCount"),
-      ...(currentProcess ? { currentProcess } : {}),
       ...(trap ? { trap } : {}),
     });
     if (!parsed.success) {
@@ -124,11 +122,12 @@ export function DemoForm() {
       </div>
 
       <div className="grid gap-3.5 sm:grid-cols-2">
-        <Field id="fullName" label="Nome completo" error={errors["fullName"]} className="sm:col-span-2">
-          <input id="fullName" name="fullName" autoComplete="name" className={fieldClass} {...describe("fullName")} />
+        <Field id="fullName" label="Nome completo *" error={errors["fullName"]} className="sm:col-span-2">
+          <input required id="fullName" name="fullName" autoComplete="name" className={fieldClass} {...describe("fullName")} />
         </Field>
-        <Field id="whatsapp" label="WhatsApp com DDD" error={errors["whatsapp"]}>
+        <Field id="whatsapp" label="WhatsApp com DDD *" error={errors["whatsapp"]}>
           <input
+            required
             id="whatsapp"
             name="whatsapp"
             type="tel"
@@ -141,8 +140,8 @@ export function DemoForm() {
             {...describe("whatsapp")}
           />
         </Field>
-        <Field id="email" label="E-mail" error={errors["email"]}>
-          <input id="email" name="email" type="email" autoComplete="email" className={fieldClass} {...describe("email")} />
+        <Field id="email" label="E-mail *" error={errors["email"]}>
+          <input required id="email" name="email" type="email" autoComplete="email" className={fieldClass} {...describe("email")} />
         </Field>
         <Field id="agencyName" label="Nome da imobiliária" error={errors["agencyName"]} className="sm:col-span-2">
           <input id="agencyName" name="agencyName" autoComplete="organization" className={fieldClass} {...describe("agencyName")} />
@@ -170,14 +169,6 @@ export function DemoForm() {
               </option>
             ))}
           </select>
-        </Field>
-        <Field
-          id="currentProcess"
-          label="Como vocês fazem o repasse de comissões hoje? (opcional)"
-          error={errors["currentProcess"]}
-          className="sm:col-span-2"
-        >
-          <textarea id="currentProcess" name="currentProcess" rows={2} className={cn(fieldClass, "resize-none")} {...describe("currentProcess")} />
         </Field>
       </div>
 
