@@ -357,10 +357,24 @@
 }
 
 #website-padrao-14d5a7fea4fc6167bb4d .phone-input-group .select2-choice {
-  display: flex;
+  display: flex !important;
   align-items: center;
   border-radius: 0.75rem 0 0 0.75rem !important;
   border-right: 0 !important;
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .phone-input-group .select2-choice .select2-arrow {
+  display: grid !important;
+  place-items: center;
+}
+
+#website-padrao-14d5a7fea4fc6167bb4d .phone-input-group .select2-choice .select2-arrow b {
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  border: 3px solid transparent;
+  border-bottom: 0;
+  border-top-color: currentColor;
 }
 
 #website-padrao-14d5a7fea4fc6167bb4d .phone-input-group .bricks-form__input {
