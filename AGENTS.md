@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Landing sections live in `src/components/landing/` and are composed in `src/routes/index.tsx`; shared pieces (Container, Reveal, CtaLink) in `shared.tsx`. Why: one page, many sections.
+- Colors, gradients, shadows and animations are tokens/utilities in `src/styles.css` (`anim-*`, `card-soft`, `.reveal`); components never hard-code colors. Why: keeps the reference site's look consistent.
+- The demo form validates with `src/lib/demo-schema.ts` on both sides and submits through `src/lib/demo.functions.ts`, which stores the row with the service role and then calls `notifyOwner`. Why: visitors have no direct table access.
